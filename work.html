@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Work — Brandon Filmer</title>
+  <meta name="description" content="Projects and work by Brandon Filmer — filterable by language." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/work.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="index.html" class="brand">BF<span>.</span></a>
+    <nav class="nav-links">
+      <a href="index.html#about">About</a>
+      <a href="work.html" class="active">Work</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="map.html">Where I Work</a>
+    </nav>
+    <a href="assets/cv.pdf" download class="btn btn-sm">Download CV</a>
+  </header>
+
+  <main>
+    <!-- Floating hero -->
+    <section class="work-hero">
+      <div class="work-hero-copy">
+        <p class="eyebrow">Portfolio</p>
+        <h1 class="hero-title">My Work</h1>
+        <p class="hero-text">A selection of projects I've designed and built. Scroll down to explore them all and filter by the languages used.</p>
+        <a href="#projects" class="btn btn-primary">Browse Projects ↓</a>
+      </div>
+      <div class="floaties" id="floaties" aria-hidden="true"></div>
+    </section>
+
+    <!-- Filterable grid -->
+    <section id="projects" class="section">
+      <div class="section-head reveal in">
+        <span class="section-index">★</span>
+        <h2 class="section-title">All Projects</h2>
+      </div>
+
+      <div class="filter-bar reveal in" id="filterBar">
+        <!-- filter chips injected by JS -->
+      </div>
+
+      <div class="project-grid" id="projectGrid">
+        <!-- project cards injected by JS -->
+      </div>
+      <p class="no-results" id="noResults" hidden>No projects match that filter yet.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Brandon Filmer · Johannesburg, South Africa</p>
+  </footer>
+
+  <script src="js/work.js"></script>
+</body>
+</html>

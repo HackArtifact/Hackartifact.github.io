@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Where I'd Love to Work — Brandon Filmer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/css/jsvectormap.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/map.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="index.html" class="brand">BF<span>.</span></a>
+    <nav class="nav-links">
+      <a href="index.html#about">About</a>
+      <a href="work.html">Work</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="map.html" class="active">Where I Work</a>
+    </nav>
+    <a href="assets/cv.pdf" download class="btn btn-sm">Download CV</a>
+  </header>
+
+  <main class="map-main">
+    <div class="section-head reveal in" style="margin-bottom:1.5rem">
+      <span class="section-index">📍</span>
+      <h2 class="section-title">Where I'd Love to Work</h2>
+    </div>
+    <p class="map-intro reveal in">
+      I'm open to relocation across the EU (eligible for EU Blue Card sponsorship)
+      as well as remote roles in the US and Australia. Here are the cities and
+      regions where I'd be most excited to build my next chapter — hover a marker
+      to learn more.
+    </p>
+
+    <div class="map-layout">
+      <div class="map-panel">
+        <div id="map"></div>
+        <div class="map-legend">
+          <span><i class="lg-reloc"></i> Open to relocation</span>
+          <span><i class="lg-remote"></i> Remote</span>
+        </div>
+      </div>
+      <aside class="loc-list">
+        <h3>Preferred Locations</h3>
+        <ul id="locList"></ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Brandon Filmer · Johannesburg, South Africa</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/js/jsvectormap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/maps/world.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>
