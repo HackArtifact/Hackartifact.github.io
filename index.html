@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Brandon Filmer — Software Developer</title>
   <meta name="description" content="Portfolio of Brandon Filmer — full-stack software developer specialising in C#/.NET, based in Johannesburg and open to EU relocation." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -18,12 +19,16 @@
   <!-- Navbar -->
   <header class="nav">
     <a href="#hero" class="brand">BF<span>.</span></a>
-    <nav class="nav-links">
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navMenu">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="work.html">Work</a>
       <a href="#skills">Skills</a>
       <a href="map.html">Where I Work</a>
+      <a href="assets/cv.pdf" download class="nav-cv">Download CV</a>
     </nav>
     <a href="assets/cv.pdf" download class="btn btn-sm">Download CV</a>
   </header>
@@ -74,7 +79,7 @@
           <p>
             I enjoy working in cross-functional teams and bring an analytical
             background that helps bridge delivery and business needs. Alongside my
-            day job, I founded and built <strong>SWEY Online Shopping</strong>, an
+            day job, I founded and built <strong>Swéy Modern Discovery</strong>, an
             e-commerce platform launching in 2026.
           </p>
           <div class="about-stats">
@@ -92,7 +97,7 @@
               <li>🎓 BSc Computer Science — Rhodes University</li>
               <li>💼 Full-stack C#/.NET developer</li>
               <li>🌍 Open to EU sponsorship (Blue Card)</li>
-              <li>🚀 Founder of SWEY Online Shopping</li>
+              <li>🚀 Founder of Swéy Modern Discovery</li>
             </ul>
           </div>
         </div>
@@ -126,7 +131,7 @@
               <h3>Founder &amp; Developer</h3>
               <span class="tl-date">2021 — Present</span>
             </div>
-            <p class="tl-company">SWEY Online Shopping · Launching 2026</p>
+            <p class="tl-company">Swéy Modern Discovery · Launching 2026</p>
             <p>Founded and built an e-commerce platform connecting users with products from small and independent businesses, with discovery centred on user relevance rather than brand recognition. Built and maintained the application end to end — product catalog management, user-facing features and overall architecture.</p>
             <div class="tag-row"><span class="tag">Full-Stack</span><span class="tag">E-commerce</span><span class="tag">Architecture</span></div>
           </div>
@@ -184,11 +189,9 @@
         <div class="skill reveal" data-level="85"><div class="skill-top"><span class="skill-name">SQL (SQL Server / MySQL)</span><span class="skill-pct">85%</span></div><div class="bar"><div class="bar-fill"></div></div></div>
         <div class="skill reveal" data-level="85"><div class="skill-top"><span class="skill-name">JavaScript / TypeScript</span><span class="skill-pct">85%</span></div><div class="bar"><div class="bar-fill"></div></div></div>
         <div class="skill reveal" data-level="85"><div class="skill-top"><span class="skill-name">HTML / CSS</span><span class="skill-pct">85%</span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill reveal" data-level="75"><div class="skill-top"><span class="skill-name">React</span><span class="skill-pct">75%</span></div><div class="bar"><div class="bar-fill"></div></div></div>
         <div class="skill reveal" data-level="70"><div class="skill-top"><span class="skill-name">Node.js</span><span class="skill-pct">70%</span></div><div class="bar"><div class="bar-fill"></div></div></div>
         <div class="skill reveal" data-level="70"><div class="skill-top"><span class="skill-name">Python</span><span class="skill-pct">70%</span></div><div class="bar"><div class="bar-fill"></div></div></div>
         <div class="skill reveal" data-level="65"><div class="skill-top"><span class="skill-name">Java</span><span class="skill-pct">65%</span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill reveal" data-level="60"><div class="skill-top"><span class="skill-name">C / C++</span><span class="skill-pct">60%</span></div><div class="bar"><div class="bar-fill"></div></div></div>
         <div class="skill reveal" data-level="55"><div class="skill-top"><span class="skill-name">PHP</span><span class="skill-pct">55%</span></div><div class="bar"><div class="bar-fill"></div></div></div>
       </div>
       <p class="skills-note reveal">Tools &amp; platforms: Git, GitHub, Visual Studio, Azure DevOps, SQL Server, MySQL · Analytics: Requirements Analysis, Process Optimisation, Excel</p>
@@ -210,5 +213,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/nav.js"></script>
 </body>
 </html>
