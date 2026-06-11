@@ -1,13 +1,18 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 
-/* ===========================================================
-   EDIT ME — Your projects.
-   - image:   path to a screenshot (replace the SVG placeholders
-              in assets/projects/ with your own PNG/JPG screenshots)
-   - langs:   languages/tech used (these power the filter chips)
-   - link:    optional URL; remove the property to hide the link
-   =========================================================== */
 const projects = [
+  {
+    name: 'Personal Life OS',
+    image: 'assets/projects/lifeos/01-dashboard.png',
+    description: 'A personal productivity "operating system" to track daily tasks, grow habits and stay accountable — with a garden that levels up as you complete tasks. Dashboard, metrics with charts and XP, habit building/breaking, and a weekly schedule. React + Vite, data stored locally. (In progress)',
+    langs: ['React', 'JavaScript', 'HTML/CSS'],
+    gallery: [
+      'assets/projects/lifeos/01-dashboard.png',
+      'assets/projects/lifeos/02-metrics.png',
+      'assets/projects/lifeos/03-habits.png',
+      'assets/projects/lifeos/04-schedule.png',
+    ],
+  },
   {
     name: 'SWEY Online Shopping',
     image: 'assets/projects/swey.svg',
@@ -19,7 +24,7 @@ const projects = [
     name: 'iCompare',
     image: 'assets/projects/icompare.svg',
     description: 'Web-based business application built at Signature Business Solutions. Backend functionality and front-end pages contributing to performance, usability and ongoing product enhancements.',
-    langs: ['C#', '.NET', 'TypeScript', 'HTML/CSS'],
+    langs: ['C#', '.NET', 'TypeScript', 'HTML/CSS', 'SQL', 'Azure', 'JavaScript'],
     link: '#',
   },
   {
@@ -30,31 +35,17 @@ const projects = [
     link: 'https://hackartifact.github.io/itinerary.github.io',
   },
   {
+    name: 'Aperture POS',
+    image: 'assets/projects/pos.png',
+    description: 'A frontend-only Point of Sale system. PIN login with role-based access (admin / manager / cashier), a register with product grid, live search, barcode scanning, cart and printable receipts — plus sales reporting, stock control and user management. All data persists in the browser via localStorage.',
+    langs: ['JavaScript', 'HTML/CSS'],
+    link: 'https://hackartifact.github.io/pos.github.io',
+  },
+  {
     name: 'Portfolio Website',
     image: 'assets/projects/portfolio.svg',
     description: 'This very portfolio — a responsive, animated personal site with an interactive world map and a filterable project showcase.',
     langs: ['JavaScript', 'HTML/CSS'],
-    link: '#',
-  },
-  {
-    name: 'Project Four',
-    image: 'assets/projects/project4.svg',
-    description: 'Short description of your project goes here. Explain what it does, the problem it solves, and your role.',
-    langs: ['Python', 'SQL'],
-    link: '#',
-  },
-  {
-    name: 'Project Five',
-    image: 'assets/projects/project5.svg',
-    description: 'Short description of your project goes here. Explain what it does, the problem it solves, and your role.',
-    langs: ['Java'],
-    link: '#',
-  },
-  {
-    name: 'Project Six',
-    image: 'assets/projects/project6.svg',
-    description: 'Short description of your project goes here. Explain what it does, the problem it solves, and your role.',
-    langs: ['React', 'Node.js'],
     link: '#',
   },
 ];
@@ -84,16 +75,37 @@ projects.forEach((p, i) => {
   const card = document.createElement('article');
   card.className = 'project-card';
   card.dataset.langs = p.langs.join('|');
-  const link = p.link ? `<a class="project-link" href="${p.link}" target="_blank" rel="noopener">View project</a>` : '';
+
+  let action = '';
+  if (p.gallery && p.gallery.length) {
+    action = `<button class="project-gallery-btn" type="button">View gallery</button>`;
+  } else if (p.link) {
+    action = `<a class="project-link" href="${p.link}" target="_blank" rel="noopener">View project</a>`;
+  }
+  const privateTag = p.gallery && p.gallery.length
+    ? `<span class="project-private" title="Private project — view screenshots">🔒 Private</span>` : '';
+
   card.innerHTML = `
-    <div class="project-shot"><img src="${p.image}" alt="${p.name} screenshot" loading="lazy" /></div>
+    <div class="project-shot">
+      <img src="${p.image}" alt="${p.name} screenshot" loading="lazy" />
+      ${privateTag}
+    </div>
     <div class="project-body">
       <h3>${p.name}</h3>
       <p>${p.description}</p>
       <div class="project-langs">${p.langs.map((l) => `<span class="lang">${l}</span>`).join('')}</div>
-      ${link}
+      ${action}
     </div>`;
   grid.appendChild(card);
+
+  // Wire up the gallery popup for private projects
+  if (p.gallery && p.gallery.length) {
+    const open = () => openLightbox(p);
+    card.querySelector('.project-gallery-btn').addEventListener('click', open);
+    const shot = card.querySelector('.project-shot');
+    shot.style.cursor = 'zoom-in';
+    shot.addEventListener('click', open);
+  }
 });
 
 /* ---------- Filter chips ---------- */
@@ -128,3 +140,65 @@ function applyFilter(value, btn) {
   });
   noResults.hidden = visible !== 0;
 }
+
+/* ---------- Gallery lightbox popup ---------- */
+const lb = document.createElement('div');
+lb.className = 'lightbox';
+lb.innerHTML = `
+  <div class="lb-dialog" role="dialog" aria-modal="true" aria-label="Project gallery">
+    <div class="lb-head">
+      <div><span class="lb-title"></span> <span class="lb-counter"></span></div>
+      <button class="lb-close" type="button" aria-label="Close gallery">✕</button>
+    </div>
+    <div class="lb-stage">
+      <button class="lb-nav lb-prev" type="button" aria-label="Previous image">‹</button>
+      <img class="lb-img" alt="" />
+      <button class="lb-nav lb-next" type="button" aria-label="Next image">›</button>
+    </div>
+    <div class="lb-thumbs"></div>
+  </div>`;
+document.body.appendChild(lb);
+
+const lbImg = lb.querySelector('.lb-img');
+const lbTitle = lb.querySelector('.lb-title');
+const lbCounter = lb.querySelector('.lb-counter');
+const lbThumbs = lb.querySelector('.lb-thumbs');
+let lbImages = [];
+let lbIndex = 0;
+
+function lbShow(i) {
+  lbIndex = (i + lbImages.length) % lbImages.length;
+  lbImg.src = lbImages[lbIndex];
+  lbCounter.textContent = `${lbIndex + 1} / ${lbImages.length}`;
+  [...lbThumbs.children].forEach((t, idx) => t.classList.toggle('active', idx === lbIndex));
+  const active = lbThumbs.children[lbIndex];
+  if (active) active.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+
+function openLightbox(project) {
+  lbImages = project.gallery;
+  lbTitle.textContent = project.name;
+  lbThumbs.innerHTML = lbImages
+    .map((src, idx) => `<button class="lb-thumb" type="button" data-i="${idx}"><img src="${src}" alt="" /></button>`)
+    .join('');
+  [...lbThumbs.children].forEach((t) => t.addEventListener('click', () => lbShow(+t.dataset.i)));
+  lbShow(0);
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  lb.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+lb.querySelector('.lb-close').addEventListener('click', closeLightbox);
+lb.querySelector('.lb-prev').addEventListener('click', () => lbShow(lbIndex - 1));
+lb.querySelector('.lb-next').addEventListener('click', () => lbShow(lbIndex + 1));
+lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+document.addEventListener('keydown', (e) => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  else if (e.key === 'ArrowLeft') lbShow(lbIndex - 1);
+  else if (e.key === 'ArrowRight') lbShow(lbIndex + 1);
+});

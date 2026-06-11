@@ -1,9 +1,5 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 
-/* ===========================================================
-   EDIT ME: Add the cities/regions you'd love to work in.
-   coords are [latitude, longitude].  remote: true => "Remote" badge.
-   =========================================================== */
 const locations = [
   // South Africa (home base)
   { name: 'Cape Town',    country: 'South Africa', region: 'Africa', coords: [-33.9249, 18.4241] },

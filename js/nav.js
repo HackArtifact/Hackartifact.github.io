@@ -1,4 +1,4 @@
-/* Mobile hamburger menu toggle (shared across all pages) */
+
 (function () {
   const toggle = document.getElementById('navToggle');
   const menu = document.getElementById('navMenu');
