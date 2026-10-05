@@ -2,15 +2,36 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 const projects = [
   {
-    name: 'Personal Life OS',
-    image: 'assets/projects/lifeos/01-dashboard.png',
-    description: 'A personal productivity "operating system" to track daily tasks, grow habits and stay accountable — with a garden that levels up as you complete tasks. Dashboard, metrics with charts and XP, habit building/breaking, and a weekly schedule. React + Vite, data stored locally. (In progress)',
-    langs: ['React', 'JavaScript', 'HTML/CSS'],
+    name: 'LinkOne Cloud',
+    image: 'assets/projects/linkone/01-dashboard.png',
+    description: 'Multi-tenant SaaS platform built at Greenscape Systems that brings projects, support, resource management and price lists into one place. I work across the React + TypeScript frontend and the Node.js/Express API on PostgreSQL, with Playwright end-to-end tests.',
+    langs: ['React', 'TypeScript', 'Node.js', 'SQL'],
+    private: true,
+  },
+  {
+    name: 'Full Circle — 360° Photo Booth',
+    image: 'assets/projects/fullcircle/01-landing.png',
+    description: 'A bright marketing site and working booking system for a 360° photo-booth business. Landing page with services, gallery and reviews, a live-availability calendar where visitors request dates, and a hidden owner dashboard to confirm or decline bookings. Built with Next.js (App Router) + TypeScript. (In progress)',
+    langs: ['Next.js', 'React', 'TypeScript'],
     gallery: [
-      'assets/projects/lifeos/01-dashboard.png',
-      'assets/projects/lifeos/02-metrics.png',
-      'assets/projects/lifeos/03-habits.png',
-      'assets/projects/lifeos/04-schedule.png',
+      'assets/projects/fullcircle/01-landing.png',
+      'assets/projects/fullcircle/02-about.png',
+      'assets/projects/fullcircle/03-services.png',
+      'assets/projects/fullcircle/04-howitworks.png',
+      'assets/projects/fullcircle/05-book.png',
+    ],
+  },
+  {
+    name: 'Life Dashboard',
+    image: 'assets/projects/lifedashboard/01-today.png',
+    description: 'A personal and household dashboard for planning daily life — money, freelance work, calendar, trips and tasks. A "Today at a glance" home screen, accounts, bills, budgets and cash-flow forecast, time tracking and invoicing with a tax set-aside estimate, and a shared calendar. Next.js (App Router) + TypeScript on Supabase with row-level security. (In progress)',
+    langs: ['Next.js', 'React', 'TypeScript', 'SQL'],
+    gallery: [
+      'assets/projects/lifedashboard/01-today.png',
+      'assets/projects/lifedashboard/02-money.png',
+      'assets/projects/lifedashboard/03-freelance.png',
+      'assets/projects/lifedashboard/04-calendar.png',
+      'assets/projects/lifedashboard/05-travel.png',
     ],
   },
   {
@@ -82,8 +103,12 @@ projects.forEach((p, i) => {
   } else if (p.link) {
     action = `<a class="project-link" href="${p.link}" target="_blank" rel="noopener">View project</a>`;
   }
-  const privateTag = p.gallery && p.gallery.length
-    ? `<span class="project-private" title="Private project — view screenshots">🔒 Private</span>` : '';
+  let privateTag = '';
+  if (p.gallery && p.gallery.length) {
+    privateTag = `<span class="project-private" title="Private project — view screenshots">🔒 Private</span>`;
+  } else if (p.private) {
+    privateTag = `<span class="project-private" title="Private project">🔒 Private</span>`;
+  }
 
   card.innerHTML = `
     <div class="project-shot">
